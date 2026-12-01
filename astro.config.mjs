@@ -8,4 +8,5 @@ export default defineConfig({
   site: process.env.SITE_URL || 'https://maxlov.dev',
   base: process.env.BASE_PATH || '/',
   trailingSlash: 'ignore',
+  markdown: { shikiConfig: { theme: 'everforest-dark' } },
 });

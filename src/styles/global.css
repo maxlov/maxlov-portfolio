@@ -17,8 +17,17 @@ h1, h2, h3 { font-family: var(--font-heading); line-height: 1.2; }
 h1 { font-size: var(--text-xl); margin: 0 0 var(--space-3); }
 
 a { color: var(--color-accent); }
-img { max-width: 100%; height: auto; display: block; }
+img { max-width: 100%; height: auto; display: block; border-radius: 8px;}
 code { font-family: var(--font-mono); }
+
+pre.astro-code {
+  padding: 1rem;
+  border-radius: 8px;
+  max-height: 24rem;
+  max-width: 70%;
+  overflow-y: auto;
+  font-size: var(--text-xsm);
+}
 
 .container {
   max-width: var(--content-width);
@@ -26,7 +35,14 @@ code { font-family: var(--font-mono); }
   padding-inline: var(--space-3);
 }
 
-.prose { max-width: var(--prose-width); }
+.prose { 
+  max-width: var(--prose-width); 
+  align-self: center;
+  align-content: center;
+  align-items: center;
+}
+
+.prose img { max-width: 70%; }
 
 .muted { color: var(--color-text-muted); }
 

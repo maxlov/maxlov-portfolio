@@ -6,18 +6,21 @@ coverImage: ./assets/{{title}}/cover.png
 gallery: []
 itchUrl:
 steamUrl:
+otherUrls:
 tags: []
 videoId:
+videoUrl:
 date: "{{date:YYYY-MM-DD}}"
 featured: false
+order:
 ---
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 
-## Lorem ipsum
+## My Work
 
 Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
 
-## Dolor sit amet
+## Technical work
 
 Duis aute irure dolor in reprehenderit in voluptate velit esse.

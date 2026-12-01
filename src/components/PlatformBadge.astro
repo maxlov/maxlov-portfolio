@@ -1,21 +1,49 @@
 ---
-import { siItchdotio, siSteam } from 'simple-icons';
+import { siAppstore, siGithub, siGitlab, siGoogleplay, siItchdotio, siMeta, siSteam, siYoutube } from 'simple-icons';
 
 interface Props {
-  platform: 'itch' | 'steam';
+  platform: 'itch' | 'steam' | 'link';
   href: string;
 }
 
 const { platform, href } = Astro.props;
-const icon = platform === 'itch' ? siItchdotio : siSteam;
-const label = platform === 'itch' ? 'itch.io' : 'Steam';
+
+const sites: Record<string, { label: string; icon: { path: string } }> = {
+  'github.com': { label: 'GitHub', icon: siGithub },
+  'gitlab.com': { label: 'GitLab', icon: siGitlab },
+  'youtube.com': { label: 'YouTube', icon: siYoutube },
+  'youtu.be': { label: 'YouTube', icon: siYoutube },
+  'meta.com': { label: 'Meta Quest', icon: siMeta },
+  'apps.apple.com': { label: 'App Store', icon: siAppstore },
+  'play.google.com': { label: 'Google Play', icon: siGoogleplay },
+  'itch.io': { label: 'itch.io', icon: siItchdotio },
+  'steampowered.com': { label: 'Steam', icon: siSteam },
+};
+const linkIcon = {
+  path: 'M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0Zm-2.1 6.4a4.5 4.5 0 0 1-3.2-7.7l2.1-2.1a1 1 0 1 1 1.4 1.4l-2.1 2.1a2.5 2.5 0 0 0 3.5 3.5l2.1-2.1a1 1 0 1 1 1.4 1.4l-2.1 2.1a4.5 4.5 0 0 1-3.1 1.4Zm8.2-6.5a1 1 0 0 1-.7-1.7l2.1-2.1a2.5 2.5 0 0 0-3.5-3.5l-2.1 2.1a1 1 0 1 1-1.4-1.4l2.1-2.1a4.5 4.5 0 0 1 6.4 6.4l-2.1 2.1a1 1 0 0 1-.8.2Z',
+};
+
+let icon: { path: string };
+let text: string;
+if (platform === 'itch') {
+  icon = siItchdotio;
+  text = 'Play on itch.io';
+} else if (platform === 'steam') {
+  icon = siSteam;
+  text = 'Wishlist on Steam';
+} else {
+  const host = new URL(href).hostname.replace(/^www\./, '');
+  const site = Object.entries(sites).find(([domain]) => host === domain || host.endsWith('.' + domain))?.[1];
+  icon = site?.icon ?? linkIcon;
+  text = site?.label ?? host;
+}
 ---
 
 <a class="badge" href={href} target="_blank" rel="noopener noreferrer">
   <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor">
     <path d={icon.path} />
   </svg>
-  <span>{platform === 'itch' ? 'Play on' : 'Wishlist on'} {label}</span>
+  <span>{text}</span>
 </a>
 
 <style>
