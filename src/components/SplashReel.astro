@@ -1,0 +1,218 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import dot1 from '../assets/splash-dots/dot-1.png';
+import dot2 from '../assets/splash-dots/dot-2.png';
+import dot3 from '../assets/splash-dots/dot-3.png';
+
+const dotImages = [dot1, dot2, dot3];
+
+interface Props {
+  items: string[];
+  label?: string;
+}
+
+const { items, label = 'Showreel' } = Astro.props;
+
+const images = import.meta.glob<ImageMetadata>('/src/{assets,content}/**/*.{png,jpg,jpeg,webp,avif}', {
+  eager: true,
+  import: 'default',
+});
+const files = import.meta.glob<string>('/src/{assets,content}/**/*.{gif,mp4,webm,mov,m4v}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+
+const videoExt = /\.(mp4|webm|mov|m4v)(\?.*)?$/i;
+
+const findKey = (keys: string[], path: string) => {
+  const p = path.replace(/^\.?\//, '');
+  const matches = keys.filter((k) => k.toLowerCase().endsWith('/' + p.toLowerCase()));
+  return matches.find((k) => k.startsWith('/src/assets/')) ?? matches[0];
+};
+
+type Slide = { kind: 'image' | 'video'; src: string };
+
+const slides: Slide[] = await Promise.all(
+  items.map(async (item): Promise<Slide> => {
+    if (/^https?:\/\//i.test(item)) {
+      return { kind: videoExt.test(item) ? 'video' : 'image', src: item };
+    }
+    const imageKey = findKey(Object.keys(images), item);
+    if (imageKey) {
+      const img = await getImage({ src: images[imageKey], width: 1920, format: 'webp' });
+      return { kind: 'image', src: img.src };
+    }
+    const fileKey = findKey(Object.keys(files), item);
+    if (fileKey) {
+      return { kind: videoExt.test(fileKey) ? 'video' : 'image', src: files[fileKey] };
+    }
+    throw new Error(`Splash item "${item}" was not found in src/assets/ or src/content/`);
+  }),
+);
+
+const multiple = slides.length > 1;
+---
+
+{slides.length > 0 && (
+  <section
+    class="splash"
+    aria-roledescription="carousel"
+    aria-label={label}
+    data-splash
+    data-multiple={multiple ? '' : undefined}
+    tabindex={multiple ? 0 : undefined}
+    title={multiple ? 'Click for next' : undefined}
+  >
+    <div class="slides">
+      {slides.map((slide, i) => (
+        <div
+          class="slide"
+          data-slide
+          data-active={i === 0 ? '' : undefined}
+          aria-roledescription="slide"
+          aria-label={`${i + 1} of ${slides.length}`}
+          aria-hidden={i === 0 ? undefined : 'true'}
+        >
+          {slide.kind === 'video' ? (
+            <video
+              src={slide.src}
+              muted
+              playsinline
+              preload={i === 0 ? 'auto' : 'metadata'}
+              loop={!multiple}
+              autoplay={i === 0}
+            />
+          ) : (
+            <img src={slide.src} alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+          )}
+        </div>
+      ))}
+    </div>
+
+    {multiple && (
+      <div class="dots" aria-hidden="true">
+        {slides.map((_, i) => (
+          <img
+            class="dot"
+            src={dotImages[i % dotImages.length].src}
+            alt=""
+            width="20"
+            height="20"
+            data-dot
+            data-current={i === 0 ? '' : undefined}
+          />
+        ))}
+      </div>
+    )}
+  </section>
+)}
+
+<style>
+  .splash {
+    margin-top: var(--space-4);
+  }
+  .slides {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    max-height: 70vh;
+    width: 100%;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #000;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+  }
+  .slide[data-active] { opacity: 1; pointer-events: auto; }
+  .slide img,
+  .slide video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .dots {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    pointer-events: none;
+  }
+  .dot {
+    display: inline-block;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 0;
+    transition: filter 0.3s ease;
+  }
+  .dot[data-current] { filter: grayscale(1); }
+  .splash[data-multiple] { cursor: pointer; }
+  .splash[data-multiple]:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    .slide { transition: none; }
+  }
+</style>
+
+<script>
+  const IMAGE_MS = 6000;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-splash][data-multiple]').forEach((root) => {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...root.querySelectorAll<HTMLElement>('[data-dot]')];
+    let index = 0;
+    let timer: number | undefined;
+
+    const videoOf = (i: number) => slides[i].querySelector('video');
+
+    const schedule = () => {
+      window.clearTimeout(timer);
+      if (reduceMotion) return;
+      const video = videoOf(index);
+      if (video) {
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      } else {
+        timer = window.setTimeout(() => show(index + 1), IMAGE_MS);
+      }
+    };
+
+    const show = (next: number) => {
+      const prev = index;
+      index = (next + slides.length) % slides.length;
+      if (prev !== index) videoOf(prev)?.pause();
+      slides.forEach((s, i) => {
+        s.toggleAttribute('data-active', i === index);
+        s.setAttribute('aria-hidden', String(i !== index));
+      });
+      dots.forEach((d, i) => d.toggleAttribute('data-current', i === index));
+      schedule();
+    };
+
+    slides.forEach((s, i) => {
+      videoOf(i)?.addEventListener('ended', () => {
+        if (i === index && !reduceMotion) show(index + 1);
+      });
+    });
+
+    root.addEventListener('click', () => show(index + 1));
+    root.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      show(index + 1);
+    });
+
+    if (reduceMotion) videoOf(0)?.pause();
+    schedule();
+  });
+</script>

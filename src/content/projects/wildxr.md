@@ -19,25 +19,40 @@ date: 2026-11-30
 featured: true
 order: 1
 ---
-
-WildXR is an immersive educational experience built for zoos and aquariums by Wildlife Protection Solutions. Visitors are educated through a XR navigated library of stereoscopic or 360 documentaries and films our team captured in wildlife reserves around the world.
+WildXR is a conservation VR experience from Wildlife Protection Solutions, built to connect zoo and aquarium visitors with the reserves their support helps protect. Visitors explore a library of stereoscopic and 360° films that our team shot on location.
 
 **Role:** Mid-level Unity XR Developer · **Team:** Wildlife Protection Solutions · **Platforms:** Meta Quest, Pico, Windows, visionOS
 
+
+I loved working with an organization so closely tied to wildlife reserves and hearing the stories and all of the work behind each film. The most rewarding part was watching zoo and aquarium visitors try VR for the first time and seeing their reactions as they came face to face with real wildlife footage
+
 ## My Work
-- Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-- Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-- Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+- Built a data-driven UI framework that let non-technical staff and partners customize interface elements for different environments.
+- Refactored a legacy codebase into a more maintainable, modular system using an event-driven framework.
+- Implemented automated cloud builds for Windows, Meta Quest, Pico, and visionOS.
+- Worked with QA and hardware teams to resolve issues affecting zoo installations and home users, including issues introduced by operating-system updates.
 
 ## Slot-based spatial UI + ModuleBaker
 
 ![Lorem ipsum](./assets/wildxr/slot-ui.png)
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+**Problem:** Each zoo and aquarium wanted the app flow to fit its own exhibit. Some wanted an intro video that leads into a curated gallery. Others used the default hub → globe → region route, or globe → map markers → a specific experience → somewhere else. Each flow also changed which parts of the UI appeared:
+
+- The menu bar shown, hidden, or turned off entirely, depending on context.
+- Video info shown in the gallery or in the globe browser.
+- Video controls shown or hidden, depending on context.
+
+We didn't have the people to build and test a near-duplicate scene for every customer, so I built one navigation system that could be configured for each of them:
+
+- **Slots:** each screen lists its modules, and each module has docking slots for the modules that fit there. A new module fills an empty slot first. If none is free, it replaces the module in an occupied slot, and the displaced module closes. Everything tweens into place.
+- **Navigation manager:** queues navigation requests, keeps a back stack, and routes each video to the right player for its format.
+- **ModuleBaker (editor tool):** designers lay a module out in the scene, and ModuleBaker saves its position and its slot positions into a data asset, so nobody types coordinates or rotations by hand.
+
+**Result:** adding a new screen or customer flow came down to arranging a few slot transforms in the editor.
 
 ```csharp
 // NavigationProvider: decide where each newly opened module goes
-// based on other module's slots
+// based on other modules' slots
 private void PublishNavEvent(NavEvent navEvent)
 {
     // ... update OpenModules from the Open / Close / CloseAll request ...
@@ -96,7 +111,15 @@ public void Bake()
 
 ![Lorem ipsum](./assets/wildxr/downloads.png)
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+**Problem:** kiosk headsets rely on unreliable venue Wi-Fi, and each video is several gigabytes.
+
+**Approach:**
+
+- **Resumable downloads:** an interrupted download picks up where it stopped instead of starting over. Stalled downloads are cut off, downloads can be cancelled at any point, and each file's size is checked before it's moved into place.
+- **Persistent queue:** the download queue is saved to disk, so it survives restarts, and it re-checks the network after a failure. Kiosk mode can download the whole library automatically.
+- **Offline metadata:** the cached catalogue loads first. The app then tries the live API with a timeout and falls back to the cache if the request fails.
+
+**Result:** the app starts and plays downloaded videos with no connection at all. Automated tests cover the whole download lifecycle.
 
 ```csharp
 // DownloadProvider: resume a partial file with an HTTP Range request,
@@ -162,7 +185,17 @@ public async UniTask Initialize()
 
 ![Lorem ipsum](./assets/wildxr/architecture.png)
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+**Problem:** many features (downloads, playback, navigation, dialogs) need to react to each other without depending on each other directly.
+
+**Approach:** I connected the app's systems through game events on a message bus. Events can also be ScriptableObject assets, so who sends and who listens can be set up in the editor. Services ("providers") hold the logic, and the views stay thin.
+
+Use cases:
+
+- **Boot:** services start in a fixed order, and each stage updates the loading screen's progress bar.
+- **Dialogs:** code can wait for a yes/no answer with `await` instead of nesting callbacks.
+- **Video:** the player publishes status events for buffering, stalls and errors, so the app can pause or exit playback as needed. The video controls UI listens to the same events, which keeps it separate from the player and lets it change with context.
+
+**Result:** features can be added or tested in isolation, and the edit-mode and play-mode tests rely on that. New features are mostly built from parts the app already has.
 
 ```csharp
 // Events are ScriptableObjects published on a UniRx message bus, so they can be
@@ -220,7 +253,12 @@ public async void Awake()
 
 ![Lorem ipsum](./assets/wildxr/portal-hub.png)
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+**Problem:** the hub needed panels that look like windows into 3D habitats, while staying within a standalone headset's performance budget.
+
+**Approach:** each panel's frame writes its own stencil ID, and each habitat draws only where its ID was written, with one URP render pass per layer.
+
+- **Why it matters:** no extra cameras or render textures, so it's cheap enough for Quest and Pico.
+- **Data-driven:** panels are built from API data, and I added new portal types over time: a simple image, an Earth view, a jungle with a jaguar, and more. The panel's data also sets its text and where its start button leads. The goal was a catalogue of options each zoo or aquarium could choose from.
 
 ```hlsl
 Shader "Custom/StencilGeometry"
@@ -247,14 +285,13 @@ Shader "Custom/StencilGeometry"
 Stencil { Ref 0  Comp Equal  Pass Keep }
 ```
 
-## My Other Parts of the App:
-- **Video player UI:** lorem ipsum dolor sit amet.
-- **Gallery:** lorem ipsum dolor sit amet.
-- **Video info & menu tray:** lorem ipsum dolor sit amet.
-- **Dialog system:** lorem ipsum dolor sit amet.
-- **OpenXR headset state & build automation:** lorem ipsum dolor sit amet.
-- **Admin/kiosk panel & spectator camera:** lorem ipsum dolor sit amet.
-- **Tests:** lorem ipsum dolor sit amet.
+## Other Parts I Built
+- **Interaction & gameplay:** a tool belt of grabbable tools that snap back to their holsters when let go and globe you spin to browse experiences by location. Interactions work with gaze, controllers, or voice.
+- **Video player UI:** holds the video until the first frame is ready and 5 seconds are buffered, recovers from stalls and errors, resumes when the headset is put back on, and plays a local file or a stream. Each video format (360°, 180°, stereo, 2D) has its own player UI.
+- **Video info & menu tray:** shows conservation status (IUCN), favourites and live download state. The tray shows only the buttons that fit the current screen and whether the user is a zoo visitor or a home player.
+- **OpenXR headset state & build automation:** a custom OpenXR feature detects when the headset is taken off or put on. Cloud Build switches between the Meta, Pico and visionOS setups for each platform.
+- **Admin/kiosk panel & spectator camera:** venue staff can control the app, and a spectator camera gives onlookers a mirrored view with headset jitter smoothed out.
+- **Tests:** edit-mode and play-mode tests, including the full download lifecycle.
 
 **Stack:** Unity 2022.3, URP, OpenXR, UniRx, UniTask, DOTween, AVPro Video, Azure
 

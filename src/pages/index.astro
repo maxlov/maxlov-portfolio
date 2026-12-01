@@ -1,30 +1,65 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import SplashReel from '../components/SplashReel.astro';
+import maxIcon from '../assets/home/max_icon.png';
 
-// Projects with an `order` first (lowest first), then featured, then newest first.
 const projects = (await getCollection('projects')).sort(
   (a, b) =>
     (a.data.order ?? Infinity) - (b.data.order ?? Infinity) ||
     Number(b.data.featured) - Number(a.data.featured) ||
     b.data.date.valueOf() - a.data.date.valueOf(),
 );
+
+const splash = [
+  'https://media.maxlov.dev/gitd_demo.mp4',
+  'new_connection.gif',
+  'portal-hub.png',
+  'https://media.maxlov.dev/blue_birding_demo.mp4',
+  'https://media.maxlov.dev/vaporball_demo.mp4',
+  'https://media.maxlov.dev/wildxr-trailer.mp4',
+];
 ---
 
 <BaseLayout title="Maxwell Lovell">
+  <SplashReel items={splash} />
+
   <section class="intro prose">
-    <h1>Lorem ipsum dolor sit amet</h1>
-    <p class="muted">Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    <h1>Welcome to my portfolio!</h1>
+    <div class="muted">
+      <p>
+        <a href="https://github.com/maxlov">github</a> ·
+        <a href="https://www.linkedin.com/in/maxwell-lovell/">linkedin</a> ·
+        maxwell.lovell.01@gmail.com ·
+        <a href="https://drive.google.com/file/d/1vq1Cfvmq_QbcYaD2Yh8CHu2XFXMCKAmO/view?usp=drive_link">resume</a>
+      </p>
+      <p>Technical Gameplay Programmer specializing in Unity, modular gameplay systems, and data driven development</p>
+    </div>
   </section>
 
   <ul class="grid">
     {projects.map((project) => <li><ProjectCard project={project} /></li>)}
   </ul>
+
+  <div class="outro-card">
+    <Image class="icon" src={maxIcon} alt="mspaint max icon" />
+    <div class="outro text">
+      <h2>About me</h2>
+      <p>
+      I need to add more here later! But for now, I like making games. 
+      And playing them. Video games, board games, card games, RPGs are all my jam.
+      Its a lot of fun to lose yourself in a game and do something cool.
+      VR is awesome
+      </p>
+    </div>
+  </div>
 </BaseLayout>
 
 <style>
-  .intro { padding-block: var(--space-5); }
+  .intro,
+  .outro { padding-block: var(--space-5); }
   .grid {
     list-style: none;
     padding: 0;
@@ -32,5 +67,14 @@ const projects = (await getCollection('projects')).sort(
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
     gap: var(--space-4);
+  }
+  .outro-card {
+    padding-top: 2rem;
+    display:flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .icon {
+    width: 256px;
   }
 </style>

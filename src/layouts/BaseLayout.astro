@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { Font } from 'astro:assets';
 import { url } from '../lib/utils';
 
 interface Props {
@@ -22,6 +23,8 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-sans" preload={[{ weight: '400', style: 'normal' }]} />
   </head>
   <body>
     <header class="site-header container">
@@ -47,7 +50,7 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
     align-items: center;
     padding-block: var(--space-4);
   }
-  .site-name { font-weight: 700; color: var(--color-text); text-decoration: none; }
+  .site-name { font-family: var(--font-heading); font-weight: 400; -webkit-text-stroke: 0.04em currentColor; font-size: 1.5rem; color: var(--color-text); text-decoration: none; }
   nav { display: flex; gap: var(--space-4); }
   nav a { color: var(--color-text-muted); text-decoration: none; }
   nav a:hover { color: var(--color-text); }
