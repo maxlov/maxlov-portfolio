@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import { Font } from 'astro:assets';
 import { url } from '../lib/utils';
+import { Image } from 'astro:assets';
+import maxLogo from '../assets/home/maxlov_logo.png'
 
 interface Props {
   title: string;
@@ -16,6 +18,7 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
 <!doctype html>
 <html lang="en">
   <head>
+    <link rel="icon" href={url('/maxlov_logo.ico')} sizes="any" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
@@ -28,7 +31,10 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
   </head>
   <body>
     <header class="site-header container">
-      <a class="site-name" href={url('/')}>{siteName}</a>
+      <div class="site-title-logo">
+        <Image src={maxLogo} height="60px" alt="mspaint drawn flask holding a mini world" />
+        <a class="site-name" href={url('/')}>{siteName}</a>
+      </div>
       <nav>
         <a href={url('/')}>Projects</a>
         <a href={url('/devlogs/')}>Devlog</a>
@@ -51,6 +57,7 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
     padding-block: var(--space-4);
   }
   .site-name { font-family: var(--font-heading); font-weight: 400; -webkit-text-stroke: 0.04em currentColor; font-size: 1.5rem; color: var(--color-text); text-decoration: none; }
+  .site-title-logo { display: flex; gap: var(--space-2); align-items: center; }
   nav { display: flex; gap: var(--space-4); }
   nav a { color: var(--color-text-muted); text-decoration: none; }
   nav a:hover { color: var(--color-text); }
