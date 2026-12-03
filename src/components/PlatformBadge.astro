@@ -30,7 +30,7 @@ if (platform === 'itch') {
   text = 'Play on itch.io';
 } else if (platform === 'steam') {
   icon = siSteam;
-  text = 'Wishlist on Steam';
+  text = 'Check out on Steam';
 } else {
   const host = new URL(href).hostname.replace(/^www\./, '');
   const site = Object.entries(sites).find(([domain]) => host === domain || host.endsWith('.' + domain))?.[1];

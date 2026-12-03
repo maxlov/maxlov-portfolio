@@ -3,7 +3,9 @@ title: WildXR
 slug: wildxr
 summary: Educational conservation virtual reality experience deployed in zoos and aquariums.
 coverImage: "[[cover.png]]"
-gallery: []
+gallery:
+  - "[[iucn-status.png]]"
+  - "[[stream-warning.png]]"
 itchUrl:
 steamUrl:
 otherUrls:
@@ -34,7 +36,7 @@ I loved working with an organization so closely tied to wildlife reserves and he
 
 ## Slot-based spatial UI + ModuleBaker
 
-![Lorem ipsum](./assets/wildxr/slot-ui.png)
+![Video info module docked in a slot beside the video gallery](./assets/wildxr/slot-ui.png)
 
 **Problem:** Each zoo and aquarium wanted the app flow to fit its own exhibit. Some wanted an intro video that leads into a curated gallery. Others used the default hub → globe → region route, or globe → map markers → a specific experience → somewhere else. Each flow also changed which parts of the UI appeared:
 
@@ -109,7 +111,7 @@ public void Bake()
 
 ## Resumable downloads + offline metadata
 
-![Lorem ipsum](./assets/wildxr/downloads.png)
+![Download queue beside the video gallery, with a video at 7%](./assets/wildxr/downloads.png)
 
 **Problem:** kiosk headsets rely on unreliable venue Wi-Fi, and each video is several gigabytes.
 
@@ -183,7 +185,7 @@ public async UniTask Initialize()
 
 ## Event/provider architecture & async boot
 
-![Lorem ipsum](./assets/wildxr/architecture.png)
+![Boot loading screen showing texture loading progress](./assets/wildxr/architecture.png)
 
 **Problem:** many features (downloads, playback, navigation, dialogs) need to react to each other without depending on each other directly.
 
@@ -251,7 +253,7 @@ public async void Awake()
 ```
 ## "Two World" stencil rendering
 
-![Lorem ipsum](./assets/wildxr/portal-hub.png)
+![Explore Earth portal panel, the jungle habitat behind the stencil window, and the Into the Jungle portal as seen from the front](./assets/wildxr/portal-hub.png)
 
 **Problem:** the hub needed panels that look like windows into 3D habitats, while staying within a standalone headset's performance budget.
 
@@ -286,6 +288,9 @@ Stencil { Ref 0  Comp Equal  Pass Keep }
 ```
 
 ## Other Parts I Built
+
+![Explore Earth globe with map markers for Asia, Australia, and Oceans and Rivers](./assets/wildxr/interaction.png)
+
 - **Interaction & gameplay:** a tool belt of grabbable tools that snap back to their holsters when let go and globe you spin to browse experiences by location. Interactions work with gaze, controllers, or voice.
 - **Video player UI:** holds the video until the first frame is ready and 5 seconds are buffered, recovers from stalls and errors, resumes when the headset is put back on, and plays a local file or a stream. Each video format (360°, 180°, stereo, 2D) has its own player UI.
 - **Video info & menu tray:** shows conservation status (IUCN), favourites and live download state. The tray shows only the buttons that fit the current screen and whether the user is a zoo visitor or a home player.
@@ -294,5 +299,11 @@ Stencil { Ref 0  Comp Equal  Pass Keep }
 - **Tests:** edit-mode and play-mode tests, including the full download lifecycle.
 
 **Stack:** Unity 2022.3, URP, OpenXR, UniRx, UniTask, DOTween, AVPro Video, Azure
+
+## Native Garden (hand-tracking prototype)
+
+<video src="https://media.maxlov.dev/native-garden-demo.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="Native Garden hand-tracking demo"></video>
+
+In a prototype sprint for an experience potentially for the Butterfly Pavillion, a zoo in Colorado, I created a Native Garden educational game. Plants were 2D sprites with lighting and shadow shaders, and whenever you plant one in your garden pollinator insects made the same way would appear with an info blurb about the plant you planted.
 
 *Code excerpts are simplified for this page and aren't the production source.*

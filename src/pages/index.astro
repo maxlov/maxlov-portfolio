@@ -18,6 +18,7 @@ const splash = [
   'new_connection.gif',
   'portal-hub.png',
   'https://media.maxlov.dev/blue_birding_demo.mp4',
+  'https://media.maxlov.dev/native-garden-demo.mp4',
   'https://media.maxlov.dev/vaporball_demo.mp4',
   'https://media.maxlov.dev/wildxr-trailer.mp4',
 ];
@@ -30,10 +31,7 @@ const splash = [
     <h1>Welcome to my portfolio!</h1>
     <div class="muted">
       <p>
-        <a href="https://github.com/maxlov">github</a> ·
-        <a href="https://www.linkedin.com/in/maxwell-lovell/">linkedin</a> ·
-        maxwell.lovell.01@gmail.com ·
-        <a href="https://drive.google.com/file/d/1vq1Cfvmq_QbcYaD2Yh8CHu2XFXMCKAmO/view?usp=drive_link">resume</a>
+        <a href="https://github.com/maxlov">github</a><span class="sep">·</span><a href="https://www.linkedin.com/in/maxwell-lovell/">linkedin</a><span class="sep">·</span>maxwell.lovell.01@gmail.com<span class="sep">·</span><a href="https://drive.google.com/file/d/1vq1Cfvmq_QbcYaD2Yh8CHu2XFXMCKAmO/view?usp=drive_link">resume</a>
       </p>
       <p>Technical Gameplay Programmer specializing in Unity, modular gameplay systems, and data driven development</p>
     </div>
@@ -47,12 +45,25 @@ const splash = [
     <Image class="icon" src={maxIcon} alt="mspaint max icon" />
     <div class="outro text">
       <h2>About me</h2>
-      <p>
-      I need to add more here later! But for now, I like making games. 
-      And playing them. Video games, board games, card games, RPGs are all my jam.
-      Its a lot of fun to lose yourself in a game and do something cool.
-      VR is awesome
-      </p>
+      <div>
+        <p>
+        Hi! My name is Maxwell Lovell, a software engineer / gameplay developer based in Connecticut. 
+        Been making games professionally for ~4 years as well as a ton of game jams! Currently looking for my next team.
+        </p>
+        <p>
+          Thank you for checking out my site. If you have any feedback or want to chat gamedev or software dev in general,
+          please email me at maxwell.lovell.01@gmail.com.
+        </p>
+        <p>
+          Here's some things that inspire me:
+          - ma-ko, @blurring-my-day, Fantastic fantasy artist that creates wolrds that pull me right in.
+          - Louie Zong's "I'm the main character" is really fun.
+          - Dungeon synth is a great genre, love listening to it as I work.
+          - Windlands, the first one. My favorite VR game, the feeling of freedom and mastery of the grapple movement was an incredibly experience.
+          - Minecraft, it still keeps drawing me in and making me want to create something that brings that same feeling of discovery.
+          - Starwars Armada minitatures game, out of production but the tactics and seeing it come to fruition or now through dice is amazing.
+        </p>
+      </div>
     </div>
   </div>
 </BaseLayout>
@@ -74,7 +85,18 @@ const splash = [
     align-items: flex-start;
     gap: 16px;
   }
+  .sep {
+    margin-inline: 0.6em;
+  }
+  .outro-card .outro {
+    padding-top: 0;
+  }
+  .outro-card h2 {
+    margin-top: 0;
+  }
   .icon {
     width: 256px;
+    height: auto;
+    flex-shrink: 0;
   }
 </style>

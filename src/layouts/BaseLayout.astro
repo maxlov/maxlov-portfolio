@@ -10,7 +10,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' } = Astro.props;
+const { title, description = 'Technical Gameplay Programmer specializing in Unity, modular gameplay systems, and data driven development.' } = Astro.props;
 const siteName = 'Maxwell Lovell';
 const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
 ---
@@ -31,10 +31,10 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
   </head>
   <body>
     <header class="site-header container">
-      <div class="site-title-logo">
+      <a class="site-title-logo" href={url('/')}>
         <Image src={maxLogo} height="60px" alt="mspaint drawn flask holding a mini world" />
-        <a class="site-name" href={url('/')}>{siteName}</a>
-      </div>
+        <span class="site-name">{siteName}</span>
+      </a>
       <nav>
         <a href={url('/')}>Projects</a>
         <a href={url('/devlogs/')}>Devlog</a>
@@ -57,7 +57,7 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
     padding-block: var(--space-4);
   }
   .site-name { font-family: var(--font-heading); font-weight: 400; -webkit-text-stroke: 0.04em currentColor; font-size: 1.5rem; color: var(--color-text); text-decoration: none; }
-  .site-title-logo { display: flex; gap: var(--space-2); align-items: center; }
+  .site-title-logo { display: flex; gap: var(--space-2); align-items: center; text-decoration: none; }
   nav { display: flex; gap: var(--space-4); }
   nav a { color: var(--color-text-muted); text-decoration: none; }
   nav a:hover { color: var(--color-text); }
