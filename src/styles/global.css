@@ -22,7 +22,6 @@ code { font-family: var(--font-mono); }
 
 pre.astro-code {
   padding: 1rem;
-  border-radius: 8px;
   max-height: 24rem;
   max-width: 70%;
   overflow-y: auto;

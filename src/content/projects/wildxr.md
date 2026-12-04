@@ -1,7 +1,7 @@
 ---
 title: WildXR
 slug: wildxr
-summary: Educational conservation virtual reality experience deployed in zoos and aquariums.
+summary: "Shipped as a Unity XR developer: data-driven spatial UI, offline downloads, and automated builds for Quest, Pico and visionOS."
 coverImage: "[[cover.png]]"
 gallery:
   - "[[iucn-status.png]]"

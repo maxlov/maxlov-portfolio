@@ -1,7 +1,7 @@
 ---
 title: Phantom Fumes
 slug: phantom-fumes
-summary: Led a team of seven developers to create a Noir Mystery Visual Novel released on Steam
+summary: Led a team of seven from game jam to Steam release, and built the Mind Palace deduction board and Mind Palace <-> Ink narrative tool connective systems.
 coverImage: "[[maxlov-portfolio/projects/assets/phantom-fumes/cover.png]]"
 gallery:
   - "[[gameplay_screenshot.png]]"
@@ -20,7 +20,6 @@ featured: true
 videoUrl: https://media.maxlov.dev/phantom_fumes_trailer.mp4
 order: 2
 ---
-
 Noir mystery visual novel, originally made for the  [Summer Slow Jams 2026: Mystery](https://itch.io/jam/ssjmystery) game jam, but after great feedback at the Portland Retro Games Expo we reworked the game to release on Steam.
 
 ## My Work
