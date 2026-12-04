@@ -10,6 +10,11 @@ interface Props {
 const { images, title } = Astro.props;
 // Each thumbnail links to a full-size optimized copy.
 const full = await Promise.all(images.map((src) => getImage({ src, width: 1920 })));
+const describe = (src: ImageMetadata, i: number) => {
+  const name = src.src.split('/').pop()?.split('?')[0].replace(/\.[^.]+$/, '').replace(/\.[\w-]+$/, '') ?? '';
+  const words = name.replace(/[-_]+/g, ' ').trim();
+  return words ? `${title}: ${words}` : `${title} screenshot ${i + 1}`;
+};
 ---
 
 {
@@ -18,7 +23,7 @@ const full = await Promise.all(images.map((src) => getImage({ src, width: 1920 }
       {images.map((src, i) => (
         <li>
           <a href={full[i]!.src} target="_blank" rel="noopener">
-            <Image src={src} alt={`${title} screenshot ${i + 1}`} widths={[400, 800]} sizes="(min-width: 48rem) 50vw, 100vw" />
+            <Image src={src} alt={describe(src, i)} widths={[400, 800]} sizes="(min-width: 48rem) 50vw, 100vw" />
           </a>
         </li>
       ))}

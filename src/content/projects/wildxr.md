@@ -26,7 +26,7 @@ WildXR is a conservation VR experience from Wildlife Protection Solutions, built
 **Role:** Mid-level Unity XR Developer · **Team:** Wildlife Protection Solutions · **Platforms:** Meta Quest, Pico, Windows, visionOS
 
 
-I loved working with an organization so closely tied to wildlife reserves and hearing the stories and all of the work behind each film. The most rewarding part was watching zoo and aquarium visitors try VR for the first time and seeing their reactions as they came face to face with real wildlife footage
+I loved working with an organization so closely tied to wildlife reserves and hearing the stories and all of the work behind each film. The most rewarding part was watching zoo and aquarium visitors try VR for the first time and seeing their reactions as they came face to face with real wildlife footage.
 
 ## My Work
 - Built a data-driven UI framework that let non-technical staff and partners customize interface elements for different environments.
@@ -291,7 +291,7 @@ Stencil { Ref 0  Comp Equal  Pass Keep }
 
 ![Explore Earth globe with map markers for Asia, Australia, and Oceans and Rivers](./assets/wildxr/interaction.png)
 
-- **Interaction & gameplay:** a tool belt of grabbable tools that snap back to their holsters when let go and globe you spin to browse experiences by location. Interactions work with gaze, controllers, or voice.
+- **Interaction & gameplay:** a tool belt of grabbable tools that snap back to their holsters when let go, and a globe you spin to browse experiences by location. Interactions work with gaze, controllers, or voice.
 - **Video player UI:** holds the video until the first frame is ready and 5 seconds are buffered, recovers from stalls and errors, resumes when the headset is put back on, and plays a local file or a stream. Each video format (360°, 180°, stereo, 2D) has its own player UI.
 - **Video info & menu tray:** shows conservation status (IUCN), favourites and live download state. The tray shows only the buttons that fit the current screen and whether the user is a zoo visitor or a home player.
 - **OpenXR headset state & build automation:** a custom OpenXR feature detects when the headset is taken off or put on. Cloud Build switches between the Meta, Pico and visionOS setups for each platform.
@@ -300,10 +300,6 @@ Stencil { Ref 0  Comp Equal  Pass Keep }
 
 **Stack:** Unity 2022.3, URP, OpenXR, UniRx, UniTask, DOTween, AVPro Video, Azure
 
-## Native Garden (hand-tracking prototype)
-
-<video src="https://media.maxlov.dev/native-garden-demo.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="Native Garden hand-tracking demo"></video>
-
-In a prototype sprint for an experience potentially for the Butterfly Pavillion, a zoo in Colorado, I created a Native Garden educational game. Plants were 2D sprites with lighting and shadow shaders, and whenever you plant one in your garden pollinator insects made the same way would appear with an info blurb about the plant you planted.
+I also built a hand-tracking prototype during this project: see [Native Garden](/projects/native-garden/).
 
 *Code excerpts are simplified for this page and aren't the production source.*

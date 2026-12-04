@@ -10,7 +10,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = 'Technical Gameplay Programmer specializing in Unity, modular gameplay systems, and data driven development.' } = Astro.props;
+const { title, description = 'Technical Gameplay Programmer specializing in Unity, XR, modular gameplay systems, and data driven development.' } = Astro.props;
 const siteName = 'Maxwell Lovell';
 const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
 ---
@@ -36,8 +36,7 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
         <span class="site-name">{siteName}</span>
       </a>
       <nav>
-        <a href={url('/')}>Projects</a>
-        <a href={url('/devlogs/')}>Devlog</a>
+        <a href={url('/#projects')}>Projects</a>
       </nav>
     </header>
     <main class="container">

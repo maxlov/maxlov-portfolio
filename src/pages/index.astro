@@ -12,15 +12,17 @@ const projects = (await getCollection('projects')).sort(
     Number(b.data.featured) - Number(a.data.featured) ||
     b.data.date.valueOf() - a.data.date.valueOf(),
 );
+const featured = projects.filter((p) => p.data.featured);
+const others = projects.filter((p) => !p.data.featured);
 
 const splash = [
-  'https://media.maxlov.dev/gitd_demo.mp4',
-  'new_connection.gif',
-  'portal-hub.png',
-  'https://media.maxlov.dev/blue_birding_demo.mp4',
-  'https://media.maxlov.dev/native-garden-demo.mp4',
-  'https://media.maxlov.dev/vaporball_demo.mp4',
-  'https://media.maxlov.dev/wildxr-trailer.mp4',
+  { src: 'https://media.maxlov.dev/gitd_demo.mp4', title: 'Greed In The Dark', href: '/projects/gitd/' },
+  { src: 'new_connection.gif', title: 'Phantom Fumes', href: '/projects/phantom-fumes/' },
+  { src: 'portal-hub.png', title: 'WildXR', href: '/projects/wildxr/' },
+  { src: 'https://media.maxlov.dev/blue_birding_demo.mp4', title: 'Blue Birding', href: '/projects/blue-birding/' },
+  { src: 'https://media.maxlov.dev/native-garden-demo.mp4', title: 'Native Garden', href: '/projects/native-garden/' },
+  { src: 'https://media.maxlov.dev/vaporball_demo.mp4', title: 'Vaporball VR', href: '/projects/vaporball/' },
+  { src: 'https://media.maxlov.dev/wildxr-trailer.mp4', title: 'WildXR', href: '/projects/wildxr/' },
 ];
 ---
 
@@ -34,12 +36,22 @@ const splash = [
         <a href="https://github.com/maxlov">github</a><span class="sep">·</span><a href="https://www.linkedin.com/in/maxwell-lovell/">linkedin</a><span class="sep">·</span>maxwell.lovell.01@gmail.com<span class="sep">·</span><a href="https://drive.google.com/file/d/1vq1Cfvmq_QbcYaD2Yh8CHu2XFXMCKAmO/view?usp=drive_link">resume</a>
       </p>
       <p>Technical Gameplay Programmer specializing in Unity, modular gameplay systems, and data driven development</p>
+      <p>Unity · XR (Quest, Pico, visionOS) · gameplay systems · editor tools</p>
     </div>
   </section>
 
-  <ul class="grid">
-    {projects.map((project) => <li><ProjectCard project={project} /></li>)}
+  <ul class="featured" id="projects">
+    {featured.map((project) => <li><ProjectCard project={project} wide /></li>)}
   </ul>
+
+  {others.length > 0 && (
+    <section class="more">
+      <h2>More projects</h2>
+      <ul class="grid">
+        {others.map((project) => <li><ProjectCard project={project} /></li>)}
+      </ul>
+    </section>
+  )}
 
   <div class="outro-card">
     <Image class="icon" src={maxIcon} alt="mspaint max icon" />
@@ -54,15 +66,15 @@ const splash = [
           Thank you for checking out my site. If you have any feedback or want to chat gamedev or software dev in general,
           please email me at maxwell.lovell.01@gmail.com.
         </p>
-        <p>
-          Here's some things that inspire me:
-          - ma-ko, @blurring-my-day, Fantastic fantasy artist that creates wolrds that pull me right in.
-          - Louie Zong's "I'm the main character" is really fun.
-          - Dungeon synth is a great genre, love listening to it as I work.
-          - Windlands, the first one. My favorite VR game, the feeling of freedom and mastery of the grapple movement was an incredibly experience.
-          - Minecraft, it still keeps drawing me in and making me want to create something that brings that same feeling of discovery.
-          - Starwars Armada minitatures game, out of production but the tactics and seeing it come to fruition or now through dice is amazing.
-        </p>
+        <p>Here are some things that inspire me:</p>
+        <ul>
+          <li>ma-ko, @blurring-my-day, Fantastic fantasy artist that creates worlds that pull me right in.</li>
+          <li>Louie Zong's "I'm the main character" is really fun.</li>
+          <li>Dungeon synth is a great genre, love listening to it as I work.</li>
+          <li>Windlands, the first one. My favorite VR game, the feeling of freedom and mastery of the grapple movement was an incredible experience.</li>
+          <li>Minecraft, it still keeps drawing me in and making me want to create something that brings that same feeling of discovery.</li>
+          <li>Star Wars Armada miniatures game, out of production but the tactics and seeing it come to fruition or now through dice is amazing.</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -71,14 +83,19 @@ const splash = [
 <style>
   .intro,
   .outro { padding-block: var(--space-5); }
+  .featured,
   .grid {
     list-style: none;
     padding: 0;
     margin: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
     gap: var(--space-4);
   }
+  @media (min-width: 40rem) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .more { padding-top: var(--space-5); }
+  .more h2 { margin-top: 0; }
   .outro-card {
     padding-top: 2rem;
     display:flex;

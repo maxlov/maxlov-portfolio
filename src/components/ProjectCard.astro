@@ -5,15 +5,21 @@ import { url } from '../lib/utils';
 
 interface Props {
   project: CollectionEntry<'projects'>;
+  wide?: boolean;
 }
 
-const { project } = Astro.props;
+const { project, wide = false } = Astro.props;
 const { title, summary, coverImage, tags } = project.data;
 ---
 
-<article class="card">
+<article class:list={['card', { wide }]}>
   <a href={url(`/projects/${project.id}/`)}>
-    <Image src={coverImage} alt="" widths={[400, 800]} sizes="(min-width: 48rem) 33vw, 100vw" />
+    <Image
+      src={coverImage}
+      alt={`${title} cover art`}
+      widths={wide ? [600, 1200] : [400, 800]}
+      sizes={wide ? '(min-width: 48rem) 60vw, 100vw' : '(min-width: 48rem) 50vw, 100vw'}
+    />
     <div class="body">
       <h2>{title}</h2>
       <p class="muted">{summary}</p>
@@ -28,11 +34,23 @@ const { title, summary, coverImage, tags } = project.data;
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
     overflow: hidden;
+    height: 100%;
   }
   .card a { color: inherit; text-decoration: none; display: block; height: 100%; }
   .card a:hover h2 { color: var(--color-accent); }
-  .card img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+  .card img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; display: block; }
   .body { padding: var(--space-3); }
   h2 { font-size: var(--text-lg); margin: 0 0 var(--space-2); }
   p { margin: 0 0 var(--space-3); }
+
+  @media (min-width: 48rem) {
+    .wide a {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      align-items: center;
+    }
+    .wide img { height: 100%; }
+    .wide .body { padding: var(--space-4) var(--space-5); }
+    .wide h2 { font-size: 1.75rem; }
+  }
 </style>
