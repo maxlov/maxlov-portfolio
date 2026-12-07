@@ -6,10 +6,12 @@ import { url } from '../lib/utils';
 interface Props {
   project: CollectionEntry<'projects'>;
   wide?: boolean;
+  audience?: 'games' | 'software';
 }
 
-const { project, wide = false } = Astro.props;
-const { title, summary, coverImage, tags } = project.data;
+const { project, wide = false, audience = 'games' } = Astro.props;
+const { title, coverImage, tags } = project.data;
+const summary = (audience === 'software' && project.data.softwareSummary) || project.data.summary;
 
 const intro = wide
   ? (project.body ?? '')

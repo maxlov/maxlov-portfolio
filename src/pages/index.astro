@@ -1,19 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
-import { Image } from 'astro:assets';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import SplashReel from '../components/SplashReel.astro';
-import maxIcon from '../assets/home/max_icon.png';
-
-const projects = (await getCollection('projects')).sort(
-  (a, b) =>
-    (a.data.order ?? Infinity) - (b.data.order ?? Infinity) ||
-    Number(b.data.featured) - Number(a.data.featured) ||
-    b.data.date.valueOf() - a.data.date.valueOf(),
-);
-const featured = projects.filter((p) => p.data.featured);
-const others = projects.filter((p) => !p.data.featured);
+import PortfolioPage from '../components/PortfolioPage.astro';
 
 const splash = [
   { src: 'https://media.maxlov.dev/gitd_demo.mp4', title: 'Greed In The Dark', href: '/projects/gitd/' },
@@ -26,10 +12,8 @@ const splash = [
 ];
 ---
 
-<BaseLayout title="Maxwell Lovell">
-  <SplashReel items={splash} />
-
-  <section class="intro prose">
+<PortfolioPage audience="games" title="Maxwell Lovell" splash={splash}>
+  <Fragment slot="intro">
     <h1>Welcome to my portfolio!</h1>
     <div class="muted">
       <p>
@@ -38,82 +22,28 @@ const splash = [
       <p>Technical Gameplay Programmer specializing in Unity, modular gameplay systems, and data driven development</p>
       <p>Unity · XR (Quest, Pico, visionOS) · gameplay systems · editor tools</p>
     </div>
-  </section>
+  </Fragment>
 
-  <ul class="featured" id="projects">
-    {featured.map((project) => <li><ProjectCard project={project} wide /></li>)}
-  </ul>
-
-  {others.length > 0 && (
-    <section class="more">
-      <h2>More projects</h2>
-      <ul class="grid">
-        {others.map((project) => <li><ProjectCard project={project} /></li>)}
+  <Fragment slot="about">
+    <h2>About me</h2>
+    <div>
+      <p>
+      Hi! My name is Maxwell Lovell, a software engineer / gameplay developer based in Connecticut.
+      Been making games professionally for ~4 years as well as a ton of game jams! Currently looking for my next team.
+      </p>
+      <p>
+        Thank you for checking out my site. If you have any feedback or want to chat gamedev or software dev in general,
+        please email me at maxwell.lovell.01@gmail.com.
+      </p>
+      <p>Here are some things that inspire me:</p>
+      <ul>
+        <li>ma-ko, @blurring-my-day, Fantastic fantasy artist that creates worlds that pull me right in.</li>
+        <li>Louie Zong's "I'm the main character" is really fun.</li>
+        <li>Dungeon synth is a great genre, love listening to it as I work.</li>
+        <li>Windlands, the first one. My favorite VR game, the feeling of freedom and mastery of the grapple movement was an incredible experience.</li>
+        <li>Minecraft, it still keeps drawing me in and making me want to create something that brings that same feeling of discovery.</li>
+        <li>Star Wars Armada miniatures game, out of production but the tactics and seeing it come to fruition or now through dice is amazing.</li>
       </ul>
-    </section>
-  )}
-
-  <div class="outro-card">
-    <Image class="icon" src={maxIcon} alt="mspaint max icon" />
-    <div class="outro text">
-      <h2>About me</h2>
-      <div>
-        <p>
-        Hi! My name is Maxwell Lovell, a software engineer / gameplay developer based in Connecticut. 
-        Been making games professionally for ~4 years as well as a ton of game jams! Currently looking for my next team.
-        </p>
-        <p>
-          Thank you for checking out my site. If you have any feedback or want to chat gamedev or software dev in general,
-          please email me at maxwell.lovell.01@gmail.com.
-        </p>
-        <p>Here are some things that inspire me:</p>
-        <ul>
-          <li>ma-ko, @blurring-my-day, Fantastic fantasy artist that creates worlds that pull me right in.</li>
-          <li>Louie Zong's "I'm the main character" is really fun.</li>
-          <li>Dungeon synth is a great genre, love listening to it as I work.</li>
-          <li>Windlands, the first one. My favorite VR game, the feeling of freedom and mastery of the grapple movement was an incredible experience.</li>
-          <li>Minecraft, it still keeps drawing me in and making me want to create something that brings that same feeling of discovery.</li>
-          <li>Star Wars Armada miniatures game, out of production but the tactics and seeing it come to fruition or now through dice is amazing.</li>
-        </ul>
-      </div>
     </div>
-  </div>
-</BaseLayout>
-
-<style>
-  .intro,
-  .outro { padding-block: var(--space-5); }
-  .featured,
-  .grid {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    gap: var(--space-4);
-  }
-  @media (min-width: 40rem) {
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  .more { padding-top: var(--space-5); }
-  .more h2 { margin-top: 0; }
-  .outro-card {
-    padding-top: 2rem;
-    display:flex;
-    align-items: flex-start;
-    gap: 16px;
-  }
-  .sep {
-    margin-inline: 0.6em;
-  }
-  .outro-card .outro {
-    padding-top: 0;
-  }
-  .outro-card h2 {
-    margin-top: 0;
-  }
-  .icon {
-    width: 256px;
-    height: auto;
-    flex-shrink: 0;
-  }
-</style>
+  </Fragment>
+</PortfolioPage>

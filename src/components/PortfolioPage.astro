@@ -1,0 +1,131 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from './ProjectCard.astro';
+import SplashReel from './SplashReel.astro';
+import maxIcon from '../assets/home/max_icon.png';
+
+type SplashItem = string | { src: string; title?: string; href?: string };
+
+interface Props {
+  audience: 'games' | 'software';
+  title: string;
+  description?: string;
+  splash?: SplashItem[];
+  photo?: ImageMetadata;
+}
+
+const { audience, title, description, splash = [], photo } = Astro.props;
+const software = audience === 'software';
+
+const placement = (data: { order?: number; featured: boolean; softwareOrder?: number; softwareFeatured: boolean }) =>
+  software
+    ? { order: data.softwareOrder, featured: data.softwareFeatured }
+    : { order: data.order, featured: data.featured };
+
+const projects = (await getCollection('projects'))
+  .filter((p) => p.data.audience.includes(audience))
+  .sort((a, b) => {
+    const pa = placement(a.data);
+    const pb = placement(b.data);
+    return (
+      (pa.order ?? Infinity) - (pb.order ?? Infinity) ||
+      Number(pb.featured) - Number(pa.featured) ||
+      b.data.date.valueOf() - a.data.date.valueOf()
+    );
+  });
+const featured = projects.filter((p) => placement(p.data).featured);
+const others = projects.filter((p) => !placement(p.data).featured);
+---
+
+<BaseLayout title={title} description={description} side={audience} showSwitch>
+  <SplashReel items={splash} />
+
+  <section class="intro prose">
+    <slot name="intro" />
+  </section>
+
+  <ul class="featured" id="projects">
+    {featured.map((project) => <li><ProjectCard project={project} audience={audience} wide /></li>)}
+  </ul>
+
+  {others.length > 0 && (
+    <section class="more">
+      <h2>More projects</h2>
+      <ul class="grid">
+        {others.map((project) => <li><ProjectCard project={project} audience={audience} /></li>)}
+      </ul>
+    </section>
+  )}
+
+  <div class="outro-card">
+    {photo
+      ? <Image class="icon photo" src={photo} widths={[256, 400]} sizes="256px" alt="Photo of Maxwell Lovell" />
+      : <Image class="icon" src={maxIcon} alt="mspaint max icon" />}
+    <div class="outro text">
+      <slot name="about" />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .intro,
+  .outro { padding-block: var(--space-5); }
+  .featured,
+  .grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+  @media (min-width: 40rem) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .more { padding-top: var(--space-5); }
+  .more h2 { margin-top: 0; }
+  .outro-card {
+    padding-top: 2rem;
+    display:flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .intro :global(.sep) {
+    margin-inline: 0.6em;
+  }
+  .intro :global(.sep)::after {
+    content: '\200b';
+  }
+  .intro,
+  .outro { overflow-wrap: anywhere; }
+  .outro-card .outro {
+    padding-top: 0;
+  }
+  .outro-card :global(h2) {
+    margin-top: 0;
+  }
+  .icon {
+    width: 256px;
+    height: auto;
+    flex-shrink: 0;
+  }
+  .outro-card .outro {
+    min-width: 0;
+  }
+  .photo {
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid var(--color-surface);
+  }
+  @media (max-width: 40rem) {
+    .outro-card {
+      flex-direction: column;
+      align-items: center;
+    }
+    .icon {
+      width: 160px;
+    }
+  }
+</style>

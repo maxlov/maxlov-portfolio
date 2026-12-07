@@ -13,6 +13,10 @@ videoUrl:
 date: "{{date:YYYY-MM-DD}}"
 featured: false
 order:
+audience: [games]
+softwareFeatured: false
+softwareOrder:
+softwareSummary:
 ---
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit.

@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import { url } from '../lib/utils';
+import controller from '../assets/home/controller.png';
+import softwareDev from '../assets/home/software_dev.png';
+
+interface Props {
+  side: 'games' | 'software';
+}
+
+const { side } = Astro.props;
+const games = side === 'games';
+const front = games ? controller : softwareDev;
+const back = games ? softwareDev : controller;
+const other = games ? { href: '/software/', label: 'Go to software dev' } : { href: '/', label: 'Go to game dev' };
+---
+
+<div class="switch">
+  <a class="stack" href={url(other.href)} title={other.label} aria-label={other.label}>
+    <Image class="back" src={back} height={48} alt="" />
+    <Image class="front" src={front} height={48} alt="" />
+  </a>
+  <span class="words">
+    <a href={url('/')} class:list={{ active: games }} aria-current={games ? 'page' : undefined}>games</a>
+    <span class="slash" aria-hidden="true">/</span>
+    <a href={url('/software/')} class:list={{ active: !games }} aria-current={games ? undefined : 'page'}>software</a>
+  </span>
+</div>
+
+<style>
+  .switch { display: flex; align-items: center; gap: var(--space-3); }
+  .stack { position: relative; display: block; width: 72px; height: 60px; line-height: 0; flex-shrink: 0; }
+  .stack :global(img) { position: absolute; width: 48px; height: 48px; transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease; }
+  .stack :global(.back) { right: 0; top: 0; transform: rotate(8deg); opacity: 0.45; filter: grayscale(0.6); }
+  .stack :global(.front) { left: 0; bottom: 0; transform: rotate(-10deg); }
+  .stack:hover :global(.back),
+  .stack:focus-visible :global(.back) { transform: rotate(14deg) translate(4px, -4px); opacity: 1; filter: none; }
+  .stack:hover :global(.front),
+  .stack:focus-visible :global(.front) { transform: rotate(-14deg) translate(-2px, 2px); }
+
+  .words { font-family: var(--font-heading); font-size: 1.15rem; white-space: nowrap; }
+  .words a { color: var(--color-text-muted); text-decoration: none; }
+  .words a:hover { color: var(--color-text); }
+  .words a.active { color: var(--color-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .slash { color: var(--color-text-muted); margin-inline: 0.3em; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stack :global(img) { transition: none; }
+  }
+</style>

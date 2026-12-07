@@ -4,13 +4,17 @@ import { Font } from 'astro:assets';
 import { url } from '../lib/utils';
 import { Image } from 'astro:assets';
 import maxLogo from '../assets/home/maxlov_logo.png'
+import SideSwitch from '../components/SideSwitch.astro';
 
 interface Props {
   title: string;
   description?: string;
+  side?: 'games' | 'software';
+  showSwitch?: boolean;
 }
 
-const { title, description = 'Technical Gameplay Programmer specializing in Unity, XR, modular gameplay systems, and data driven development.' } = Astro.props;
+const { title, description = 'Technical Gameplay Programmer specializing in Unity, XR, modular gameplay systems, and data driven development.', side = 'games', showSwitch = false } = Astro.props;
+const home = side === 'software' ? '/software/' : '/';
 const siteName = 'Maxwell Lovell';
 const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
 ---
@@ -31,12 +35,12 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
   </head>
   <body>
     <header class="site-header container">
-      <a class="site-title-logo" href={url('/')}>
+      <a class="site-title-logo" href={url(home)}>
         <Image src={maxLogo} height="60px" alt="mspaint drawn flask holding a mini world" />
         <span class="site-name">{siteName}</span>
       </a>
       <nav>
-        <a href={url('/#projects')}>Projects</a>
+        {showSwitch ? <SideSwitch side={side} /> : <a href={url(`${home}#projects`)}>Projects</a>}
       </nav>
     </header>
     <main class="container">
@@ -53,9 +57,11 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
     padding-block: var(--space-4);
   }
-  .site-name { font-family: var(--font-heading); font-weight: 400; -webkit-text-stroke: 0.04em currentColor; font-size: 1.5rem; color: var(--color-text); text-decoration: none; }
+  .site-name { white-space: nowrap; font-family: var(--font-heading); font-weight: 400; -webkit-text-stroke: 0.04em currentColor; font-size: 1.5rem; color: var(--color-text); text-decoration: none; }
   .site-title-logo { display: flex; gap: var(--space-2); align-items: center; text-decoration: none; }
   nav { display: flex; gap: var(--space-4); }
   nav a { color: var(--color-text-muted); text-decoration: none; }

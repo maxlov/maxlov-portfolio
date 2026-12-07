@@ -67,6 +67,13 @@ const projects = defineCollection({
       featured: z.boolean().nullish().transform((v) => v ?? false),
       // Manual position on the landing page: 1 shows first. Leave blank for the default order.
       order: optional(z.number()),
+      audience: list(z.string()).transform((as) => {
+        const a = as.map((x) => x.trim().toLowerCase()).filter(Boolean);
+        return a.length > 0 ? a : ['games'];
+      }),
+      softwareFeatured: z.boolean().nullish().transform((v) => v ?? false),
+      softwareOrder: optional(z.number()),
+      softwareSummary: optional(z.string()),
     })),
 });
 

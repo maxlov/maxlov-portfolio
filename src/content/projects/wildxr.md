@@ -20,6 +20,10 @@ videoUrl: https://media.maxlov.dev/wildxr-trailer.mp4
 date: 2026-11-30
 featured: true
 order: 1
+audience: [games, software]
+softwareFeatured: true
+softwareOrder: 1
+softwareSummary:
 ---
 WildXR is a conservation VR experience from Wildlife Protection Solutions, built to connect zoo and aquarium visitors with the reserves their support helps protect. Visitors explore a library of stereoscopic and 360° films that our team shot on location.
 

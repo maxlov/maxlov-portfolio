@@ -1,0 +1,43 @@
+---
+import PortfolioPage from '../../components/PortfolioPage.astro';
+import maxPicture from '../../assets/home/max_picture.jpg';
+
+const splash = [
+  { src: 'https://media.maxlov.dev/wildxr-trailer.mp4', title: 'WildXR', href: '/projects/wildxr/' },
+  { src: 'architecture.png', title: 'WildXR', href: '/projects/wildxr/' },
+  { src: 'slot-ui.png', title: 'WildXR', href: '/projects/wildxr/' },
+  { src: 'downloads.png', title: 'WildXR', href: '/projects/wildxr/' },
+  { src: 'portal-hub.png', title: 'WildXR', href: '/projects/wildxr/' },
+];
+---
+
+<PortfolioPage
+  audience="software"
+  title="Software"
+  description="Software engineer building data-driven tools, build automation, and cross-platform Unity applications."
+  splash={splash}
+  photo={maxPicture}
+>
+  <Fragment slot="intro">
+    <h1>Software engineering</h1>
+    <div class="muted">
+      <p>
+        <a href="https://github.com/maxlov">github</a><span class="sep">·</span><a href="https://www.linkedin.com/in/maxwell-lovell/">linkedin</a><span class="sep">·</span>maxwell.lovell.01@gmail.com<span class="sep">·</span><a href="https://drive.google.com/file/d/1vq1Cfvmq_QbcYaD2Yh8CHu2XFXMCKAmO/view?usp=drive_link">resume</a>
+      </p>
+      <p>Software engineer focused on data-driven systems, tooling, and build automation</p>
+      <p>C# · .NET · Unity · CI/CD · editor tools</p>
+    </div>
+  </Fragment>
+
+  <Fragment slot="about">
+    <h2>About me</h2>
+    <div>
+      <p>
+        Hi! My name is Maxwell Lovell, a software engineer based in Connecticut. Currently looking for my next team.
+      </p>
+      <p>
+        If you have any feedback or want to chat software dev, please email me at maxwell.lovell.01@gmail.com.
+      </p>
+    </div>
+  </Fragment>
+</PortfolioPage>
