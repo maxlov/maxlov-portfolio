@@ -36,6 +36,7 @@ I loved working with an organization so closely tied to wildlife reserves and he
 - Built a data-driven UI framework that let non-technical staff and partners customize interface elements for different environments.
 - Refactored a legacy codebase into a more maintainable, modular system using an event-driven framework.
 - Implemented automated cloud builds for Windows, Meta Quest, Pico, and visionOS.
+- Built the backend video encoding pipeline that turns uploaded 360° footage into adaptive streams using Bitmovin.
 - Worked with QA and hardware teams to resolve issues affecting zoo installations and home users, including issues introduced by operating-system updates.
 
 ## Slot-based spatial UI + ModuleBaker
@@ -300,9 +301,10 @@ Stencil { Ref 0  Comp Equal  Pass Keep }
 - **Video info & menu tray:** shows conservation status (IUCN), favourites and live download state. The tray shows only the buttons that fit the current screen and whether the user is a zoo visitor or a home player.
 - **OpenXR headset state & build automation:** a custom OpenXR feature detects when the headset is taken off or put on. Cloud Build switches between the Meta, Pico and visionOS setups for each platform.
 - **Admin/kiosk panel & spectator camera:** venue staff can control the app, and a spectator camera gives onlookers a mirrored view with headset jitter smoothed out.
+- **Video encoding backend:** an ASP.NET Core service that encodes uploads into H.265 DASH/HLS streams (up to 8K) plus a download file through Bitmovin. It handles MOV uploads and stops the encoding when a job fails.
 - **Tests:** edit-mode and play-mode tests, including the full download lifecycle.
 
-**Stack:** Unity 2022.3, URP, OpenXR, UniRx, UniTask, DOTween, AVPro Video, Azure
+**Stack:** Unity 2022.3, URP, OpenXR, UniRx, UniTask, DOTween, AVPro Video, Azure, ASP.NET Core, Bitmovin
 
 I also built a hand-tracking prototype during this project: see [Native Garden](/projects/native-garden/).
 

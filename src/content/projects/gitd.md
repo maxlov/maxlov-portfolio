@@ -17,4 +17,11 @@ date: 2026-12-04
 featured: false
 order: 4
 ---
-Light as a critical resource and darkness as a terrifying threat, a resource management dungeon crawler where the player extracts wealth from the depths. I implemented spatialized audio using FMOD and Steam's Audio SDK for realistic cave acoustics, and heavily customized the lighting system to achieve realistic, flickering torchlight.
+Greed In The Dark is a horror dungeon crawler about weighing greed against danger. Light is a critical resource and darkness is a constant threat as the player delves for loot.
+
+My contributions as developer:
+- Spatialized audio using FMOD and the Steam Audio SDK for realistic cave acoustics
+- Heavily customized scene and torch light for realistic, flickering torchlight
+- Resource-management loop built around light and darkness
+
+Stack: Unity, C#, FMOD, Steam Audio SDK.

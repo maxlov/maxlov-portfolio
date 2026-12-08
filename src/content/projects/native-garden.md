@@ -25,6 +25,5 @@ In a prototype sprint for an experience potentially for the Butterfly Pavilion, 
 **Role:** Unity XR Developer · **Team:** Wildlife Protection Solutions, as part of [WildXR](/projects/wildxr/) · **Input:** hand tracking
 
 ## My Work
-- Built the hand-tracking planting interaction.
-- Rendered plants and pollinators as 2D sprites with custom lighting and shadow shaders.
+- Created assets for plants and pollinators using 2D sprites with custom lighting and shadow shaders.
 - Spawned pollinators with an info blurb for each plant the player planted.
