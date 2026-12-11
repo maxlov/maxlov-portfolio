@@ -40,7 +40,7 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
         <span class="site-name">{siteName}</span>
       </a>
       <nav>
-        {showSwitch ? <SideSwitch side={side} /> : <a href={url(`${home}#projects`)}>Projects</a>}
+        <SideSwitch side={showSwitch ? side : undefined} />
       </nav>
     </header>
     <main class="container">

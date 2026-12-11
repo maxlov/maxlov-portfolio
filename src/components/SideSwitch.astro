@@ -5,25 +5,33 @@ import controller from '../assets/home/controller.png';
 import softwareDev from '../assets/home/software_dev.png';
 
 interface Props {
-  side: 'games' | 'software';
+  side?: 'games' | 'software';
 }
 
 const { side } = Astro.props;
 const games = side === 'games';
+const software = side === 'software';
 const front = games ? controller : softwareDev;
 const back = games ? softwareDev : controller;
 const other = games ? { href: '/software/', label: 'Go to software dev' } : { href: '/', label: 'Go to game dev' };
 ---
 
 <div class="switch">
-  <a class="stack" href={url(other.href)} title={other.label} aria-label={other.label}>
-    <Image class="back" src={back} height={48} alt="" />
-    <Image class="front" src={front} height={48} alt="" />
-  </a>
+  {side ? (
+    <a class="stack" href={url(other.href)} title={other.label} aria-label={other.label}>
+      <Image class="back" src={back} height={48} alt="" />
+      <Image class="front" src={front} height={48} alt="" />
+    </a>
+  ) : (
+    <span class="stack idle" aria-hidden="true">
+      <Image class="back" src={back} height={48} alt="" />
+      <Image class="front" src={front} height={48} alt="" />
+    </span>
+  )}
   <span class="words">
     <a href={url('/')} class:list={{ active: games }} aria-current={games ? 'page' : undefined}>games</a>
     <span class="slash" aria-hidden="true">/</span>
-    <a href={url('/software/')} class:list={{ active: !games }} aria-current={games ? undefined : 'page'}>software</a>
+    <a href={url('/software/')} class:list={{ active: software }} aria-current={software ? 'page' : undefined}>software</a>
   </span>
 </div>
 
@@ -33,10 +41,11 @@ const other = games ? { href: '/software/', label: 'Go to software dev' } : { hr
   .stack :global(img) { position: absolute; width: 48px; height: 48px; transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease; }
   .stack :global(.back) { right: 0; top: 0; transform: rotate(8deg); opacity: 0.45; filter: grayscale(0.6); }
   .stack :global(.front) { left: 0; bottom: 0; transform: rotate(-10deg); }
-  .stack:hover :global(.back),
-  .stack:focus-visible :global(.back) { transform: rotate(14deg) translate(4px, -4px); opacity: 1; filter: none; }
-  .stack:hover :global(.front),
-  .stack:focus-visible :global(.front) { transform: rotate(-14deg) translate(-2px, 2px); }
+  .stack.idle :global(img) { opacity: 0.45; filter: grayscale(1); }
+  a.stack:hover :global(.back),
+  a.stack:focus-visible :global(.back) { transform: rotate(14deg) translate(4px, -4px); opacity: 1; filter: none; }
+  a.stack:hover :global(.front),
+  a.stack:focus-visible :global(.front) { transform: rotate(-14deg) translate(-2px, 2px); }
 
   .words { font-family: var(--font-heading); font-size: 1.15rem; white-space: nowrap; }
   .words a { color: var(--color-text-muted); text-decoration: none; }
