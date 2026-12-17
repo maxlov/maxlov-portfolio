@@ -59,7 +59,7 @@ const others = projects.filter((p) => !placement(p.data).featured);
     </section>
   )}
 
-  <div class="outro-card">
+  <div class="outro-card" id="about">
     {photo
       ? <Image class="icon photo" src={photo} widths={[256, 400]} sizes="256px" alt="Photo of Maxwell Lovell" />
       : <Image class="icon" src={maxIcon} alt="mspaint max icon" />}
@@ -90,12 +90,6 @@ const others = projects.filter((p) => !placement(p.data).featured);
     display:flex;
     align-items: flex-start;
     gap: 16px;
-  }
-  .intro :global(.sep) {
-    margin-inline: 0.6em;
-  }
-  .intro :global(.sep)::after {
-    content: '\200b';
   }
   .intro,
   .outro { overflow-wrap: anywhere; }

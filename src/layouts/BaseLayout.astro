@@ -39,6 +39,7 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
         <Image src={maxLogo} height="60px" alt="mspaint drawn flask holding a mini world" />
         <span class="site-name">{siteName}</span>
       </a>
+      {showSwitch && <span class="about"><span aria-hidden="true">|</span><a href="#about">about me</a></span>}
       <nav>
         <SideSwitch side={showSwitch ? side : undefined} />
       </nav>
@@ -63,7 +64,10 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
   }
   .site-name { white-space: nowrap; font-family: var(--font-heading); font-weight: 400; -webkit-text-stroke: 0.04em currentColor; font-size: 1.5rem; color: var(--color-text); text-decoration: none; }
   .site-title-logo { display: flex; gap: var(--space-2); align-items: center; text-decoration: none; }
-  nav { display: flex; gap: var(--space-4); }
+  nav { display: flex; align-items: center; gap: var(--space-4); }
+  .about { display: flex; gap: 0.75rem; margin-left: -0.75rem; margin-right: auto; font-family: var(--font-heading); font-size: 1.15rem; white-space: nowrap; color: var(--color-text-muted); }
+  .about a { color: inherit; text-decoration: none; }
+  .about a:hover { color: var(--color-text); }
   nav a { color: var(--color-text-muted); text-decoration: none; }
   nav a:hover { color: var(--color-text); }
   main { min-height: 70vh; padding-bottom: var(--space-6); }

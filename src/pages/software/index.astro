@@ -1,6 +1,7 @@
 ---
 import PortfolioPage from '../../components/PortfolioPage.astro';
 import PlatformBadge from '../../components/PlatformBadge.astro';
+import ContactLinks from '../../components/ContactLinks.astro';
 import maxPicture from '../../assets/home/max_picture.jpg';
 
 const splash = [
@@ -20,11 +21,9 @@ const splash = [
   photo={maxPicture}
 >
   <Fragment slot="intro">
-    <h1>Software engineering</h1>
+    <h1>Welcome to my Portfolio!</h1>
     <div class="muted">
-      <p>
-        <a href="https://github.com/maxlov">github</a><span class="sep">·</span><a href="https://www.linkedin.com/in/maxwell-lovell/">linkedin</a><span class="sep">·</span>maxwell.lovell.01@gmail.com<span class="sep">·</span><a href="https://drive.google.com/file/d/1vq1Cfvmq_QbcYaD2Yh8CHu2XFXMCKAmO/view?usp=drive_link">resume</a>
-      </p>
+      <ContactLinks />
       <p>Software engineer focused on data-driven systems, tooling, and build automation</p>
       <p>C# · .NET · Unity · CI/CD · editor tools</p>
     </div>
@@ -39,7 +38,7 @@ const splash = [
       </p>
       <p>
         Thank you for checking out my site. If you have any feedback or want to chat software dev,
-        please email me at maxwell.lovell.01@gmail.com.
+        I'd love to talk!
       </p>
       <p>Here are some things that inspire me:</p>
       <ul>
@@ -50,6 +49,7 @@ const splash = [
         <li>Minecraft, it still keeps drawing me in and making me want to create something that brings that same feeling of discovery.</li>
         <li>Star Wars Armada miniatures game, out of production but the tactics and seeing it come to fruition or now through dice is amazing.</li>
       </ul>
+      <ContactLinks />
       <p><PlatformBadge platform="email" href="mailto:maxwell.lovell.01@gmail.com" /></p>
     </div>
   </Fragment>
