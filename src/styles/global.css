@@ -55,6 +55,47 @@ pre.astro-code {
   margin-block: var(--space-4);
 }
 
+.btn {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: none;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('../assets/buttons/button_01.png') 0 54% / 100% 186% no-repeat;
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+.btn:nth-child(even)::before {
+  background: url('../assets/buttons/button_02.png') 67% 54.5% / 101.2% 188% no-repeat;
+}
+.btn.btn-wide::before {
+  background: url('../assets/buttons/button_wide_01.png') 0 61% / 100% 128% no-repeat;
+}
+.btn.btn-wide:nth-child(even)::before {
+  background: url('../assets/buttons/button_wide_02.png') 33% 63% / 101.5% 132.4% no-repeat;
+}
+.btn.btn-small::before {
+  background: url('../assets/buttons/button_small_01.png') 71% 51% / 104% 146% no-repeat;
+}
+.btn.btn-small:nth-child(even)::before {
+  background: url('../assets/buttons/button_small_02.png') 38% 55% / 104.5% 149% no-repeat;
+}
+.btn:hover { color: var(--color-text-muted); }
+.btn.btn-small:hover { color: #fff; }
+.btn:hover::before { opacity: 0.45; filter: grayscale(1); }
+.btn:focus-visible { outline: 3px solid var(--color-text); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn::before { transition: none; }
+}
+
 .muted { color: var(--color-text-muted); }
 
 .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin: 0; }

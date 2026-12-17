@@ -1,0 +1,122 @@
+<dialog class="lightbox" data-lightbox aria-label="Image viewer">
+  <img data-lightbox-image alt="" />
+  <button type="button" class="btn btn-small close" data-lightbox-close aria-label="Close">×</button>
+  <button type="button" class="btn btn-small prev" data-lightbox-prev aria-label="Previous image">‹</button>
+  <button type="button" class="btn btn-small next" data-lightbox-next aria-label="Next image">›</button>
+</dialog>
+
+<script>
+  type Item = { trigger: HTMLElement; src: () => string; alt: string };
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]')!;
+  const image = dialog.querySelector<HTMLImageElement>('[data-lightbox-image]')!;
+  const prev = dialog.querySelector<HTMLButtonElement>('[data-lightbox-prev]')!;
+  const next = dialog.querySelector<HTMLButtonElement>('[data-lightbox-next]')!;
+  let group: Item[] = [];
+  let index = 0;
+
+  const show = (i: number) => {
+    index = (i + group.length) % group.length;
+    image.removeAttribute('src');
+    image.alt = group[index].alt;
+    image.src = group[index].src();
+  };
+
+  const open = (items: Item[], i: number) => {
+    group = items;
+    prev.hidden = next.hidden = items.length < 2;
+    show(i);
+    dialog.showModal();
+  };
+
+  const articleItems = [...document.querySelectorAll<HTMLImageElement>('article .cover, .prose img')]
+    .filter((img) => !img.closest('a'))
+    .map((img): Item => ({ trigger: img, src: () => img.currentSrc || img.src, alt: img.alt }));
+
+  articleItems.forEach(({ trigger, alt }, i) => {
+    trigger.tabIndex = 0;
+    trigger.dataset.zoomable = '';
+    trigger.setAttribute('role', 'button');
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-label', alt ? `View fullscreen: ${alt}` : 'View image fullscreen');
+    trigger.addEventListener('click', () => open(articleItems, i));
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      open(articleItems, i);
+    });
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
+    const items = [...gallery.querySelectorAll<HTMLAnchorElement>('a')].map((link): Item => ({
+      trigger: link,
+      src: () => link.href,
+      alt: link.querySelector('img')?.alt ?? '',
+    }));
+    items.forEach(({ trigger }, i) => {
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.addEventListener('click', (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        open(items, i);
+      });
+    });
+  });
+
+  prev.addEventListener('click', () => show(index - 1));
+  next.addEventListener('click', () => show(index + 1));
+  dialog.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    if (!target.closest('[data-lightbox-prev], [data-lightbox-next]')) dialog.close();
+  });
+  dialog.addEventListener('keydown', (e) => {
+    if (group.length < 2) return;
+    if (e.key === 'ArrowLeft') show(index - 1);
+    else if (e.key === 'ArrowRight') show(index + 1);
+    else return;
+    e.preventDefault();
+  });
+</script>
+
+<style>
+  .lightbox {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgb(0 0 0 / 0.92);
+    cursor: zoom-out;
+  }
+  .lightbox::backdrop { background: none; }
+  .lightbox img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 0;
+  }
+  .lightbox button {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3rem;
+    padding: 0 0 0.2em;
+    font-family: var(--font-body);
+    font-size: 2rem;
+    line-height: 1;
+  }
+  .lightbox button[hidden] { display: none; }
+  .lightbox button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .close { top: var(--space-3); right: var(--space-3); }
+  .prev { left: var(--space-3); top: calc(50% - 1.5rem); }
+  .next { right: var(--space-3); top: calc(50% - 1.5rem); }
+
+  :global(html:has([data-lightbox][open])) { overflow: hidden; }
+  :global([data-zoomable]),
+  :global([data-gallery] a) { cursor: zoom-in; }
+  :global([data-zoomable]:focus-visible) { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+</style>

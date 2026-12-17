@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Lightbox from '../../components/Lightbox.astro';
 import { formatDate, url } from '../../lib/utils';
 
 export async function getStaticPaths() {
@@ -27,6 +28,7 @@ const { Content } = await render(entry);
     <Content />
     <p class="back"><a href={url('/devlogs/')}>← All devlog entries</a></p>
   </article>
+  <Lightbox />
 </BaseLayout>
 
 <style>

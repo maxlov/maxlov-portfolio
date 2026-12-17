@@ -19,10 +19,10 @@ const describe = (src: ImageMetadata, i: number) => {
 
 {
   images.length > 0 && (
-    <ul class="gallery">
+    <ul class="gallery" data-gallery>
       {images.map((src, i) => (
         <li>
-          <a href={full[i]!.src} target="_blank" rel="noopener">
+          <a href={full[i]!.src}>
             <Image src={src} alt={describe(src, i)} widths={[400, 800]} sizes="(min-width: 48rem) 50vw, 100vw" />
           </a>
         </li>
